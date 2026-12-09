@@ -18,6 +18,8 @@ docs/
 *.rds
 *.RData
 *.sql
+*.parq*
+*.pqt
 
 *.zip
 *.tar
