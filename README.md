@@ -57,7 +57,7 @@ docker compose up
 
 ## Docker compose
 
-Ved å bruke vedlagt `docker-compose.yml`-fil kan man få opp et miljø med databaser (mysql), RStudio og Adminer. I tillegg kjøres det i gang en container basert på applikasjonens docker-image som er dyttet opp til docker-hub. Dette miljøet vil ligne på produksjonsmiljøet.
+Ved å bruke vedlagt `docker-compose.yml`-fil kan man få opp et miljø med databaser (mysql), RStudio og Adminer. I tillegg kjøres det i gang en container basert på applikasjonens docker-image som er dyttet opp til Github Container Registry. Dette miljøet vil ligne på produksjonsmiljøet.
 
 For å kjøre opp dette miljøet kan man gjøre følgende i en terminal
 ```bash
