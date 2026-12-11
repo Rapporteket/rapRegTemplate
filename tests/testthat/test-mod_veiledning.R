@@ -111,3 +111,50 @@ test_that("info_server pushes the chosen registry to the URL and reloads on sele
   expect_equal(captured$queryString, "?registry=hjerneslag")
   expect_equal(captured$mode, "push")
 })
+
+# Regresjonstest for dobbel lasting ved oppstart: Uten (eller med tomt)
+# registry i URL-en velger info_server standardregisteret "hjertestans".
+# Det skal ikke tolkes som et brukervalg, og dermed verken oppdatere URL-en
+# eller laste sesjonen pa nytt.
+registry_query_cases <- list(
+  "absent registry query parameter" = list(),
+  "empty registry query parameter" = list(registry = "")
+)
+
+for (case_name in names(registry_query_cases)) {
+  local({
+    query <- registry_query_cases[[case_name]]
+
+    test_that(
+      paste("info_server neither updates the URL nor reloads when hjertestans is selected with an", case_name),
+      {
+        url_updates <- 0L
+        reloads <- 0L
+        local_mocked_bindings(
+          fetchSkdeRegistryNames = function() c("hjertestans", "hjerneslag")
+        )
+        local_mocked_bindings(
+          parseQueryString = function(...) query,
+          updateQueryString = function(...) {
+            url_updates <<- url_updates + 1L
+          },
+          .package = "shiny"
+        )
+
+        server <- function(input, output, session) {
+          # Teller omlastinger i stedet for a laste sesjonen pa nytt
+          if (bindingIsLocked("reload", session)) unlockBinding("reload", session)
+          session$reload <- function() reloads <<- reloads + 1L
+          info_server("test", user = list())
+        }
+
+        shiny::testServer(server, {
+          session$setInputs(`test-registry` = "hjertestans")
+        })
+
+        expect_equal(url_updates, 0L)
+        expect_equal(reloads, 0L)
+      }
+    )
+  })
+}

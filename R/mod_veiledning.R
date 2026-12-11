@@ -70,6 +70,8 @@ info_server <- function(id, user) {
         current <- shiny::isolate(
           shiny::parseQueryString(session$clientData$url_search)$registry
         )
+        # Uten registry i URL brukes standardregisteret (se app_server)
+        if (is.null(current) || !nzchar(current)) current <- "hjertestans"
         # Unngår omlasting når URL-en allerede matcher valget
         if (identical(current, input$registry)) return()
         shiny::updateQueryString(
