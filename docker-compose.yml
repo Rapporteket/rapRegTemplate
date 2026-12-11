@@ -24,7 +24,7 @@ services:
       - ./dev/db:/docker-entrypoint-initdb.d
 
   app:
-    image: rapporteket/rapregtemplate:main
+    image: ghcr.io/rapporteket/rapregtemplate:main
     ports:
       - 3838:3838
     environment:
